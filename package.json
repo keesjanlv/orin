@@ -1,0 +1,42 @@
+{
+  "name": "orin",
+  "version": "0.1.0",
+  "description": "Catch the guardrails an AI coding agent quietly loosened: skipped tests, silenced type checks, optional CI steps, bypassed git hooks.",
+  "type": "module",
+  "bin": {
+    "orin": "bin/orin.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "ai",
+    "coding-agent",
+    "claude-code",
+    "cursor",
+    "code-review",
+    "guardrails",
+    "lint",
+    "ci",
+    "git"
+  ],
+  "author": "Arcturian Studios (https://arcturianstudios.com)",
+  "homepage": "https://getorin.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keesjanlv/orin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keesjanlv/orin/issues"
+  },
+  "license": "MIT"
+}

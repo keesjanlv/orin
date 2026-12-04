@@ -1,0 +1,5 @@
+# Paths Orin skips when checking its own repository.
+# Rule patterns and test fixtures contain the very markers Orin looks for.
+src/rules.js
+src/cli.js
+test/
