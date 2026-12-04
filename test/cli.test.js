@@ -216,3 +216,53 @@ describe('binary', () => {
     assert.ok(!noColor.stdout.includes('\x1b['));
   });
 });
+
+describe('explain and sarif', () => {
+  test('orin explain <rule> prints why and what to do', async () => {
+    const d = repo();
+    const r = await orin(d, ['explain', 'ci-loosened']);
+    assert.equal(r.code, 0);
+    assert.match(r.stdout, /^ci-loosened {2}CI and git hooks/);
+    assert.match(r.stdout, /Why it matters\n {2}continue-on-error/);
+    assert.match(r.stdout, /What to do instead/);
+    assert.equal((await orin(d, ['explain', 'nope'])).code, 2);
+    assert.match((await orin(d, ['explain'])).stdout, /Run "orin explain <rule>"/);
+  });
+
+  test('every rule has an explanation', async () => {
+    const { RULES } = await import('../src/rules.js');
+    const { EXPLAIN } = await import('../src/explain.js');
+    for (const r of RULES) {
+      assert.ok(EXPLAIN[r.id]?.why && EXPLAIN[r.id]?.fix, r.id);
+    }
+    assert.equal(Object.keys(EXPLAIN).length, RULES.length);
+  });
+
+  test('text output names the rule and points at orin explain', async () => {
+    const d = repo({ 'src/a.test.ts': TEST_FILE });
+    write(d, { 'src/a.test.ts': TEST_FILE.replace("it('adds'", "it.skip('adds'") });
+    const r = await orin(d);
+    assert.match(r.stdout, /test skipped {2}src\/a\.test\.ts:3 {2}test-skipped/);
+    assert.match(r.stdout, /Why it matters: orin explain test-skipped/);
+  });
+
+  test('--sarif produces SARIF 2.1.0 with rules and located results', async () => {
+    const d = repo({ 'src/a.test.ts': TEST_FILE, '.gitignore': '.env\n' });
+    write(d, { 'src/a.test.ts': TEST_FILE.replace("it('adds'", "it.skip('adds'"), '.gitignore': '' });
+    const r = await orin(d, ['--sarif']);
+    assert.equal(r.code, 1);
+    const s = JSON.parse(r.stdout);
+    assert.equal(s.version, '2.1.0');
+    const run = s.runs[0];
+    assert.equal(run.tool.driver.name, 'orin');
+    assert.equal(run.tool.driver.rules.length, 21);
+    const byRule = Object.fromEntries(run.results.map((x) => [x.ruleId, x]));
+    assert.equal(byRule['test-skipped'].level, 'error');
+    assert.equal(byRule['test-skipped'].locations[0].physicalLocation.artifactLocation.uri, 'src/a.test.ts');
+    assert.equal(byRule['test-skipped'].locations[0].physicalLocation.region.startLine, 3);
+    assert.equal(run.tool.driver.rules[byRule['test-skipped'].ruleIndex].id, 'test-skipped');
+    // findings without a line still get a valid location
+    assert.equal(byRule['secret-unignored'].locations[0].physicalLocation.region.startLine, 1);
+    assert.equal((await orin(d, ['--sarif', '--json'])).code, 2);
+  });
+});

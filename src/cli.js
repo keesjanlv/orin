@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { check, globToRegExp, parseIgnoreFile } from './check.js';
 import { parseDiff } from './diff.js';
 import { collect, GitError } from './git.js';
-import { formatJson, formatText, colors } from './report.js';
+import { colors, formatExplain, formatJson, formatSarif, formatText } from './report.js';
 import { GROUPS, RULES } from './rules.js';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -19,12 +19,14 @@ Usage
   orin --staged            check only staged changes (for a pre-commit hook)
   git diff | orin --stdin  check any unified diff
   orin rules               list every rule
+  orin explain <rule>      why a rule matters and what to do instead
 
 Options
   -b, --base <ref>         compare from the merge-base with <ref>
       --staged             only look at staged changes
       --stdin              read a unified diff from standard input
       --json               machine-readable output
+      --sarif              SARIF 2.1.0 output for GitHub code scanning
       --strict             also fail on findings marked "to review"
       --ignore <rules>     skip rules, comma separated (see: orin rules)
       --exclude <glob>     skip paths, repeatable (also read from .orinignore)
@@ -77,6 +79,9 @@ export function parseArgs(argv) {
       case '--json':
         o.json = true;
         break;
+      case '--sarif':
+        o.sarif = true;
+        break;
       case '--strict':
         o.strict = true;
         break;
@@ -100,14 +105,20 @@ export function parseArgs(argv) {
       case 'rules':
         o.listRules = true;
         break;
+      case 'explain':
+        o.explain = true;
+        if (rest.length && !rest[0].startsWith('-')) o.explainRule = rest.shift();
+        break;
       default:
         throw new UsageError(`unknown option: ${a}`);
     }
   }
   if (o.staged && o.base) throw new UsageError('use either --staged or --base, not both');
+  if (o.json && o.sarif) throw new UsageError('use either --json or --sarif, not both');
   if (o.stdin && (o.staged || o.base)) throw new UsageError('--stdin cannot be combined with --staged or --base');
   const known = new Set(RULES.map((r) => r.id));
   for (const r of o.ignore) if (!known.has(r)) throw new UsageError(`unknown rule: ${r} (see: orin rules)`);
+  if (o.explainRule && !known.has(o.explainRule)) throw new UsageError(`unknown rule: ${o.explainRule} (see: orin rules)`);
   return o;
 }
 
@@ -167,8 +178,13 @@ export async function main(argv, io = { stdout: process.stdout, stderr: process.
     io.stdout.write(VERSION + '\n');
     return 0;
   }
-  if (o.listRules) {
+  if (o.explain && o.explainRule) {
+    io.stdout.write(formatExplain(o.explainRule, useColor(o, io.stdout)));
+    return 0;
+  }
+  if (o.listRules || o.explain) {
     io.stdout.write(listRules(useColor(o, io.stdout)));
+    if (o.explain) io.stdout.write('Run "orin explain <rule>" for one of the rules above.\n');
     return 0;
   }
 
@@ -229,7 +245,9 @@ export async function main(argv, io = { stdout: process.stdout, stderr: process.
     return 2;
   }
 
-  if (o.json) {
+  if (o.sarif) {
+    io.stdout.write(formatSarif(result, { version: VERSION }));
+  } else if (o.json) {
     io.stdout.write(formatJson(result, { label, version: VERSION }));
   } else {
     io.stdout.write(formatText(result, { label, color: useColor(o, io.stdout), version: VERSION }));

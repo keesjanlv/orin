@@ -1,6 +1,6 @@
 # Orin
 
-**Catch the guardrails your AI coding agent quietly loosened.**
+**Hold the line.** Orin catches the guardrails your AI coding agent quietly loosened.
 
 Coding agents are good at making checks pass. Sometimes they do it by making the
 check weaker instead of fixing the code: a test gets `.skip`, an assertion
@@ -14,30 +14,31 @@ any language.
 ```
 $ npx github:keesjanlv/orin
 
-orin v0.1.0 · 5 changed files since HEAD
+orin v0.2.0 · 5 changed files since HEAD
 
 Tests
-  ✕ test skipped  src/auth.test.ts:9
+  ✕ test skipped  src/auth.test.ts:9  test-skipped
       it.skip('rejects an expired session', () => {
-  ✕ 2 assertions removed  src/auth.test.ts
+  ✕ 2 assertions removed  src/auth.test.ts  assertions-removed
       - expect(() => verify(undefined)).toThrow('no session');
 
 Type and lint checks
-  ✕ type check turned off: strict  tsconfig.json:5
+  ✕ type check turned off: strict  tsconfig.json:5  types-loosened
       "strict": false,
-  ! TypeScript error silenced  src/auth.ts:8
+  ! TypeScript error silenced  src/auth.ts:8  suppression-added
       // @ts-ignore
 
 CI and git hooks
-  ✕ CI step allowed to fail  .github/workflows/ci.yml:13
+  ✕ CI step allowed to fail  .github/workflows/ci.yml:13  ci-loosened
       continue-on-error: true
 
 Secrets and agent access
-  ✕ no longer ignored by git: .env  .gitignore
+  ✕ no longer ignored by git: .env  .gitignore  secret-unignored
       - .env
 
 ✕ 5 guardrails loosened, 1 to review
   Undo them, or add an orin-ok comment on a line that is on purpose.
+  Why it matters: orin explain test-skipped
 ```
 
 - Works offline. No account, no API key, no telemetry, no network calls.
@@ -61,7 +62,7 @@ npm install -g github:keesjanlv/orin
 Or add it to a project, pinned to a release:
 
 ```sh
-npm install --save-dev github:keesjanlv/orin#v0.1.0
+npm install --save-dev github:keesjanlv/orin#v0.2.0
 ```
 
 Orin is distributed through GitHub, not the npm registry.
@@ -74,11 +75,16 @@ orin --base main      # everything since this branch left main
 orin --staged         # only what is staged (for a pre-commit hook)
 git diff | orin --stdin
 orin rules            # list every rule
+orin explain ci-loosened   # why a rule matters, and what to do instead
 ```
 
 Exit code `0` means nothing was loosened, `1` means at least one guardrail was,
-and `2` means a usage or git problem. `--json` gives machine-readable output.
-`--strict` also fails on findings marked "to review".
+and `2` means a usage or git problem. `--json` gives machine-readable output,
+`--sarif` gives SARIF 2.1.0 for GitHub code scanning. `--strict` also fails on
+findings marked "to review".
+
+Every finding ends with its rule id. `orin explain <rule>` says why that rule
+exists and what to do instead of loosening the guardrail.
 
 ### After an agent session
 
@@ -123,11 +129,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx -y github:keesjanlv/orin#v0.1.0
+      - run: npx -y github:keesjanlv/orin#v0.2.0
 ```
 
 Inside a GitHub pull request Orin compares with the base branch automatically
-and adds the findings as annotations on the diff. On other CI systems, pass
+and adds the findings as annotations on the diff.
+
+To see findings in GitHub code scanning as well (free for public repositories),
+write SARIF and upload it:
+
+```yaml
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: npx -y github:keesjanlv/orin#v0.2.0 --sarif > orin.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: orin.sarif
+```
+
+The upload step runs even when Orin fails the job, so the findings always
+reach code scanning. On other CI systems, pass
 `--base origin/main` (or your default branch) and make sure the clone has
 history.
 
@@ -200,8 +227,13 @@ cd orin
 npm test
 ```
 
-The rules live in `src/rules.js`. Every rule has tests in `test/rules.test.js`.
-Ideas for new rules and false-positive reports are welcome as issues.
+The rules live in `src/rules.js`, their explanations in `src/explain.js`. Every
+rule has tests in `test/rules.test.js`. Ideas for new rules and false-positive
+reports are welcome as issues.
+
+The website lives in `site/`. Its demos are generated from real runs:
+`node site/scripts/build-demo.mjs` builds small git repositories, applies what
+an agent might change, runs Orin and writes the exact output into the page.
 
 ## License
 
