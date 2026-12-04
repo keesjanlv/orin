@@ -321,3 +321,75 @@ code, pre { font-family: var(--mono); }
 
 /* Show code exactly as typed: no ligatures such as => turning into an arrow. */
 code, pre, .diff, .out, .code, .mini, .cmd { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* ---------------------------------------------------------------
+   Round 4: motion. One damped scroll clock drives everything below.
+   --------------------------------------------------------------- */
+
+/* Headings arrive in steps, like a terminal drawing them */
+.split .wd { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .wd > span { display: inline-block; }
+.js .split .wd > span { transform: translateY(105%); }
+.js .split.in .wd > span { transform: none; transition: transform .56s steps(7, end); transition-delay: calc(var(--wi) * 55ms); }
+
+/* A small sun rises on each section's line as the section arrives */
+.rule-sun { position: relative; width: 30px; height: 15px; overflow: hidden; flex: none; }
+.rule-sun::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(180deg, #f28c95, #ffb877 60%, #f6cd72);
+  -webkit-mask-image: linear-gradient(#000 0 50%, transparent 50%), repeating-linear-gradient(#000 0 3px, transparent 3px 5px);
+  mask-image: linear-gradient(#000 0 50%, transparent 50%), repeating-linear-gradient(#000 0 3px, transparent 3px 5px);
+  transform: translateY(calc((1 - var(--r, 1)) * 16px)); }
+.rule-sun::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0; height: 1px; background: var(--line-2); }
+
+/* The terminal block as the menu's pointer */
+.nav nav { position: relative; }
+.nav-ptr { position: absolute; left: 0; bottom: 2px; width: 8px; height: 3px; background: var(--gold); opacity: 0; transition: transform .6s var(--ease), width .6s var(--ease), opacity .3s; pointer-events: none; }
+
+/* Examples: a pinned stage on large screens */
+.ex-live { display: none; }
+.ex-sec.pin { padding-bottom: 0; }
+.ex-sec.pin .ex-scroller { height: 560vh; }
+.ex-sec.pin .ex-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
+.ex-sec.pin .ex-head .intro { display: none; }
+.ex-sec.pin .ex-head .h2 { font-size: clamp(30px, 3.2vw, 44px); }
+.ex-sec.pin .ex-live { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 40px; }
+.ex-sec.pin .examples { display: none; }
+.ex-sec:not(.pin) .ex-head { margin-bottom: 0; }
+.ex-count { font: 750 64px/1 var(--mono); letter-spacing: -0.05em; display: flex; align-items: baseline; gap: 10px; }
+.ex-of { font-size: 20px; color: var(--muted); letter-spacing: 0; font-weight: 500; }
+.ex-prog { display: block; width: 200px; height: 40px; margin: 22px 0 34px; }
+.ex-prog rect { fill: rgba(44, 30, 16, .1); transition: fill .4s var(--ease); }
+.ex-prog rect.on { fill: var(--gold); }
+.ex-prog rect.cur { fill: var(--purple); }
+.ex-swap { min-height: 260px; }
+.ex-swap .ex-n { display: none; }
+.ex-swap.enter > * { animation: stepin .5s steps(6, end) both; }
+.ex-swap.enter > *:nth-child(2) { animation-delay: .05s; } .ex-swap.enter > *:nth-child(3) { animation-delay: .1s; } .ex-swap.enter > *:nth-child(4) { animation-delay: .15s; }
+@keyframes stepin { from { clip-path: inset(0 0 100% 0); transform: translateY(12px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+.ex-panel.live .diff { height: clamp(150px, 27vh, 260px); overflow: hidden; }
+.ex-panel.live .out { height: clamp(170px, 29vh, 280px); overflow: hidden; }
+.ex-panel.live .dl.pend, .ex-panel.live .ol.pend { visibility: hidden; }
+.ex-panel.live .exit { opacity: 0; transition: opacity .3s; }
+.ex-panel.live .exit.show { opacity: 1; }
+.ex-panel .tcaret { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: var(--tfg); margin-left: 1px; }
+.ex-panel.enter { animation: panelin .7s var(--ease) both; }
+@keyframes panelin { from { transform: translateY(18px) scale(.985); opacity: .4; } to { transform: none; opacity: 1; } }
+
+/* Phones and tablets: cards that stack on top of each other */
+@media (max-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .examples .ex { position: sticky; top: calc(76px + var(--i) * 12px); background: var(--sand); padding: 24px 0 28px; border-top: 0; }
+  .examples .ex:first-child { padding-top: 24px; }
+  .examples .ex + .ex { box-shadow: 0 -24px 40px -28px rgba(44, 30, 16, .45); }
+  .examples .ex-copy > p:not(.ex-n):not(.ex-lead), .examples .ex-rules { display: none; }
+  .examples .ex-copy h3 { font-size: 24px; }
+  .examples .ex-lead { margin-bottom: 0 !important; }
+  .examples .ex { gap: 16px; }
+  .examples .ex-panel .diff { max-height: 168px; }
+  .examples .ex-panel .out { max-height: 232px; overflow: auto; }
+  .examples { padding-bottom: 40vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .split .wd > span { transform: none !important; }
+  .rule-sun::before { transform: none !important; }
+}
+.ex-right { min-width: 0; }
