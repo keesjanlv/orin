@@ -348,8 +348,8 @@ code, pre, .diff, .out, .code, .mini, .cmd { font-variant-ligatures: none; font-
 /* Examples: a pinned stage on large screens */
 .ex-live { display: none; }
 .ex-sec.pin { padding-bottom: 0; }
-.ex-sec.pin .ex-scroller { height: 560vh; }
-.ex-sec.pin .ex-stage { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
+.ex-sec.pin .ex-scroller { height: 560vh; height: 560svh; }
+.ex-sec.pin .ex-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
 .ex-sec.pin .ex-head .intro { display: none; }
 .ex-sec.pin .ex-head .h2 { font-size: clamp(30px, 3.2vw, 44px); }
 .ex-sec.pin .ex-live { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 72px; align-items: center; margin-top: 40px; }
@@ -366,8 +366,8 @@ code, pre, .diff, .out, .code, .mini, .cmd { font-variant-ligatures: none; font-
 .ex-swap.enter > * { animation: stepin .5s steps(6, end) both; }
 .ex-swap.enter > *:nth-child(2) { animation-delay: .05s; } .ex-swap.enter > *:nth-child(3) { animation-delay: .1s; } .ex-swap.enter > *:nth-child(4) { animation-delay: .15s; }
 @keyframes stepin { from { clip-path: inset(0 0 100% 0); transform: translateY(12px); } to { clip-path: inset(0 0 0 0); transform: none; } }
-.ex-panel.live .diff { height: clamp(150px, 27vh, 260px); overflow: hidden; }
-.ex-panel.live .out { height: clamp(170px, 29vh, 280px); overflow: hidden; }
+.ex-panel.live .diff { height: clamp(150px, 27svh, 260px); overflow: hidden; }
+.ex-panel.live .out { height: clamp(170px, 29svh, 280px); overflow: hidden; }
 .ex-panel.live .dl.pend, .ex-panel.live .ol.pend { visibility: hidden; }
 .ex-panel.live .exit { opacity: 0; transition: opacity .3s; }
 .ex-panel.live .exit.show { opacity: 1; }
@@ -386,10 +386,32 @@ code, pre, .diff, .out, .code, .mini, .cmd { font-variant-ligatures: none; font-
   .examples .ex { gap: 16px; }
   .examples .ex-panel .diff { max-height: 168px; }
   .examples .ex-panel .out { max-height: 232px; overflow: auto; }
-  .examples { padding-bottom: 40vh; }
+  .examples { padding-bottom: 40vh; padding-bottom: 40svh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .split .wd > span { transform: none !important; }
   .rule-sun::before { transform: none !important; }
 }
 .ex-right { min-width: 0; }
+
+/* ---------------------------------------------------------------
+   Touch devices: comfortable tap targets, readable code, safe areas.
+   --------------------------------------------------------------- */
+:root { --pad: max(40px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+@media (max-width: 640px) { :root { --pad: max(22px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
+button, a, summary, [role="tab"] { touch-action: manipulation; -webkit-tap-highlight-color: rgba(184, 146, 46, .18); }
+.skip { min-height: 44px; display: inline-flex; align-items: center; }
+.brand { min-height: 44px; align-items: center; }
+.nav-gh { min-height: 44px; }
+.copy { min-height: 44px; padding: 12px 18px; }
+.link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.demo-tabs button { min-height: 48px; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.fn { font-size: 12px; padding: 0 2px; }
+.foot { padding-bottom: calc(48px + env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  .diff, .out, .code, .mini { font-size: 12px !important; }
+  .dl .ln, .exit, .pane-h, .win-t, .df-h { font-size: 12px; }
+  .demo-tabs button { font-size: 12.5px; padding: 14px 16px; }
+  .foot nav { gap: 18px; }
+}
