@@ -244,7 +244,7 @@
         el.dataset.k = String(k - 1);
         el.setAttribute('role', 'button');
         el.tabIndex = 0;
-        el.setAttribute('aria-label', `Show ${f.file}${f.line ? ' line ' + f.line : ''} in the diff`);
+        el.title = `Show ${f.file}${f.line ? ' line ' + f.line : ''} in the diff`;
         mark(f, { flash: !reduce, scroll: !reduce });
       }
       if (!reduce) await sleep(!html.trim() ? 30 : /guardrail|to review|No loosened/.test(html) ? 220 : 40 + Math.random() * 45);
