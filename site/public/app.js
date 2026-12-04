@@ -43,11 +43,12 @@
     reveal.forEach((el) => io.observe(el));
   } else reveal.forEach((el) => el.classList.add('in'));
 
-  // Scroll-linked: the belt drifts up and turns slightly; the step line draws.
-  const belt = $('[data-belt]');
-  const stepsLine = $('.steps-line path');
+  // Scroll-linked: the sun sets behind the dunes as you scroll; the stepped line draws.
+  const sun = $('[data-sun]');
+  const stepsLine = $('.stair path');
   const steps = $('.steps');
   let ticking = false;
+  let drawn = 0;
   function onScroll() {
     onScrollNav();
     if (reduce || ticking) return;
@@ -55,12 +56,13 @@
     requestAnimationFrame(() => {
       ticking = false;
       const y = window.scrollY;
-      if (belt && y < 1400) belt.style.transform = `translate3d(0, ${(-y * 0.12).toFixed(1)}px, 0) rotate(${(-y * 0.006).toFixed(2)}deg)`;
+      if (sun && y < 1600) sun.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
       if (steps && stepsLine) {
         const r = steps.getBoundingClientRect();
         const vh = window.innerHeight;
         const p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
-        stepsLine.style.setProperty('--p', (1 - p).toFixed(3));
+        if (p > drawn) drawn = p; // draw once, never undraw
+        stepsLine.style.setProperty('--p', (1 - drawn).toFixed(3));
       }
     });
   }

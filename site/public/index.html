@@ -6,7 +6,7 @@
 <title>Orin · Hold the line</title>
 <meta name="description" content="Orin reads what your AI coding agent changed and flags every guardrail it quietly loosened: skipped tests, silenced type checks, CI steps that may fail, bypassed git hooks. Free, open source, offline.">
 <link rel="canonical" href="https://getorin.dev/">
-<meta name="theme-color" content="#0b0a12">
+<meta name="theme-color" content="#efe6d5">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getorin.dev/">
 <meta property="og:title" content="Orin · Hold the line">
@@ -16,9 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/demo-data.js" defer></script>
@@ -26,11 +25,20 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="rails" aria-hidden="true"><i></i><i></i></div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/" aria-label="Orin, home"><svg class="wm" viewBox="0 -750 1430 770" aria-hidden="true"><path fill="currentColor" d="M203 9Q152 9 111.5 -25.5Q71 -60 47.0 -120.0Q23 -180 23 -254Q23 -328 47.0 -387.0Q71 -446 112.0 -481.0Q153 -516 203 -516Q254 -516 294.5 -481.0Q335 -446 359.0 -387.0Q383 -328 383 -254Q383 -180 359.5 -120.0Q336 -60 295.0 -25.5Q254 9 203 9ZM203 -16Q307 -16 307 -254Q307 -491 203 -491Q99 -491 99 -254Q99 -16 203 -16Z M562 -446Q603 -516 661 -516Q694 -516 710.0 -496.5Q726 -477 726 -453Q726 -434 716.5 -422.0Q707 -410 687 -410Q671 -410 663.5 -417.5Q656 -425 651.5 -435.0Q647 -445 641.0 -452.5Q635 -460 621 -460Q603 -460 587.0 -438.5Q571 -417 560.5 -381.0Q550 -345 550 -299V-67Q550 -46 556.5 -37.0Q563 -28 584 -26L611 -23Q622 -21 622 -12Q622 0 607 0H438Q423 0 423 -11Q423 -20 436 -23L448 -25Q469 -29 475.5 -37.5Q482 -46 482 -67V-403Q482 -421 476.5 -427.5Q471 -434 457 -436L436 -439Q423 -440 423 -450Q423 -458 439 -461Q470 -466 486.5 -477.0Q503 -488 521 -504Q530 -513 536 -513Q545 -513 545 -501V-447Q545 -440 551.0 -438.5Q557 -437 562 -446Z M756 0Q741 0 741 -11Q741 -20 754 -23L766 -25Q791 -29 798.0 -37.5Q805 -46 805 -67V-403Q805 -421 799.5 -427.5Q794 -434 780 -436L759 -439Q746 -440 746 -450Q746 -458 762 -461Q793 -466 812.0 -477.0Q831 -488 849 -504Q858 -513 864 -513Q873 -513 873 -501V-67Q873 -46 879.0 -37.0Q885 -28 902 -26L927 -23Q938 -21 938 -12Q938 0 923 0Z M979 0Q964 0 964 -11Q964 -20 977 -23L989 -25Q1010 -29 1016.5 -37.5Q1023 -46 1023 -67V-403Q1023 -421 1017.5 -427.5Q1012 -434 998 -436L977 -439Q964 -440 964 -450Q964 -458 980 -461Q1011 -466 1027.5 -477.0Q1044 -488 1062 -504Q1071 -513 1077 -513Q1086 -513 1086 -501V-456Q1086 -447 1092.5 -444.5Q1099 -442 1107 -450Q1147 -488 1177.5 -502.0Q1208 -516 1242 -516Q1287 -516 1314.0 -484.5Q1341 -453 1341 -392V-67Q1341 -46 1347.5 -37.5Q1354 -29 1375 -26L1397 -23Q1408 -21 1408 -11Q1408 0 1396 0H1228Q1214 0 1214 -11Q1214 -21 1225 -23L1239 -25Q1260 -28 1266.5 -37.0Q1273 -46 1273 -67V-381Q1273 -430 1255.0 -450.0Q1237 -470 1204 -470Q1172 -470 1146.5 -451.5Q1121 -433 1106.0 -402.5Q1091 -372 1091 -335V-67Q1091 -46 1097.5 -37.0Q1104 -28 1125 -26L1152 -23Q1163 -21 1163 -12Q1163 0 1148 0Z"/><path class="wm-star" d="M839.5 -732Q852.3 -664.8 919.5 -652Q852.3 -639.2 839.5 -572Q826.7 -639.2 759.5 -652Q826.7 -664.8 839.5 -732Z"/></svg></a>
+    <a class="brand" href="/" aria-label="Orin, home"><svg class="logo" viewBox="0 0 1880 512" aria-hidden="true"><defs>
+    <clipPath id="oc"><circle cx="256" cy="256" r="250"/></clipPath>
+    <linearGradient id="osky" x1="0" y1=".2" x2="1" y2="0"><stop offset="0" stop-color="#B57E16"/><stop offset=".5" stop-color="#E2A324"/><stop offset="1" stop-color="#F8BE36"/></linearGradient>
+    <linearGradient id="osand" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#F1E8D8"/><stop offset="1" stop-color="#CFBFA4"/></linearGradient>
+    <linearGradient id="odune" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#D8A02A"/><stop offset="1" stop-color="#A9761A"/></linearGradient>
+  </defs><g clip-path="url(#oc)">
+    <rect width="512" height="512" fill="url(#osky)"/>
+    <path fill="url(#osand)" d="M-10 312C110 262 300 210 522 166V522H-10Z"/>
+    <path fill="#FDF6EA" d="M332 206C228 226 108 262 110 294C112 330 292 350 336 396C372 434 354 486 334 522H452C462 452 458 386 422 346C384 302 238 290 226 266C246 238 330 216 410 194Z"/>
+    <path fill="url(#odune)" d="M226 266C300 230 420 196 522 176V522H452C462 452 458 386 422 346C384 302 238 290 226 266Z"/>
+  </g><path fill="currentColor" transform="translate(600 400) scale(.54)" d="M300.0 9.1700439453125Q229.90484619140625 9.1700439453125 178.39471435546875 -17.292510986328125Q126.88458251953125 -43.75506591796875 98.6295166015625 -92.42510986328125Q70.37445068359375 -141.09515380859375 70.37445068359375 -206.68017578125V-343.31982421875Q70.37445068359375 -409.31982421875 98.6295166015625 -457.7823791503906Q126.88458251953125 -506.24493408203125 178.39471435546875 -532.7074890136719Q229.90484619140625 -559.1700439453125 300.0 -559.1700439453125Q370.68017578125 -559.1700439453125 421.8977966308594 -532.7074890136719Q473.11541748046875 -506.24493408203125 501.3704833984375 -457.7823791503906Q529.6255493164062 -409.31982421875 529.6255493164062 -343.73480224609375V-206.68017578125Q529.6255493164062 -141.09515380859375 501.3704833984375 -92.42510986328125Q473.11541748046875 -43.75506591796875 421.8977966308594 -17.292510986328125Q370.68017578125 9.1700439453125 300.0 9.1700439453125ZM300.0 -100.0810546875Q350.22467041015625 -100.0810546875 377.37445068359375 -127.52334594726562Q404.52423095703125 -154.96563720703125 404.52423095703125 -206.68017578125V-343.31982421875Q404.52423095703125 -395.619384765625 377.37445068359375 -422.7691650390625Q350.22467041015625 -449.9189453125 300.0 -449.9189453125Q250.77532958984375 -449.9189453125 223.12554931640625 -422.7691650390625Q195.47576904296875 -395.619384765625 195.47576904296875 -343.31982421875V-206.68017578125Q195.47576904296875 -154.96563720703125 223.12554931640625 -127.52334594726562Q250.77532958984375 -100.0810546875 300.0 -100.0810546875Z M674.0343627929688 0.0V-550.0H792.4555053710938V-445.0H823.40087890625L786.2105712890625 -380.58502197265625Q786.2105712890625 -469.58502197265625 826.1731262207031 -514.7925109863281Q866.1356811523438 -560.0 943.8907470703125 -560.0Q1033.2308349609375 -560.0 1084.1458129882812 -505.2074890136719Q1135.060791015625 -450.41497802734375 1135.060791015625 -353.31982421875V-313.299560546875H1004.1092529296875V-344.1497802734375Q1004.1092529296875 -397.4493408203125 976.7044067382812 -426.3916320800781Q949.299560546875 -455.33392333984375 901.2449340820312 -455.33392333984375Q852.4352416992188 -455.33392333984375 825.7854614257812 -426.18414306640625Q799.1356811523438 -397.03436279296875 799.1356811523438 -344.1497802734375V0.0Z M1236.2246704101562 0.0V-113.5911865234375H1428.299560546875V-436.99383544921875H1261.2246704101562V-550.0H1547.5506591796875V-113.5911865234375H1717.9251098632812V0.0ZM1477.9251098632812 -641.979736328125Q1440.2449340820312 -641.979736328125 1418.0273132324219 -661.3476824079241Q1395.8096923828125 -680.7156284877232 1395.8096923828125 -713.7550659179688Q1395.8096923828125 -747.2651977539062 1418.0273132324219 -766.8127746582031Q1440.2449340820312 -786.3603515625 1477.9251098632812 -786.3603515625Q1515.6052856445312 -786.3603515625 1537.8229064941406 -766.8127746582031Q1560.04052734375 -747.2651977539062 1560.04052734375 -713.7550659179688Q1560.04052734375 -680.7156284877232 1537.8229064941406 -661.3476824079241Q1515.6052856445312 -641.979736328125 1477.9251098632812 -641.979736328125Z M1816.7894287109375 0.0V-550.0H1938.9656372070312V-445.0H1972.5911865234375L1938.9656372070312 -415.8096923828125Q1938.9656372070312 -483.73480224609375 1978.5506591796875 -521.8674011230469Q2018.1356811523438 -560.0 2086.5506591796875 -560.0Q2167.7955932617188 -560.0 2216.5030822753906 -506.07489013671875Q2265.2105712890625 -452.1497802734375 2265.2105712890625 -361.22467041015625V0.0H2140.1092529296875V-348.299560546875Q2140.1092529296875 -397.939208984375 2113.8744506835938 -424.759033203125Q2087.6396484375 -451.578857421875 2041.2449340820312 -451.578857421875Q1994.6052856445312 -451.578857421875 1968.2480163574219 -423.7215881347656Q1941.8907470703125 -395.86431884765625 1941.8907470703125 -344.1497802734375V0.0Z"/></svg></a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#examples">Examples</a>
@@ -44,35 +52,30 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="dusk" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1 id="hero-title" class="display"><span class="w">Hold</span> <span class="w">the</span> <em class="w">line.</em></h1>
-  </div>
 
-  <div class="horizon" aria-hidden="true">
-    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="hz-line">
-      <path class="hz-path" pathLength="1" d="M0 92H930h24v-8h24v-8h24v-8h24v8h24v-8h24v-8h24v8h24v8h24v-8h24v8h24v8h24v8H1440"/>
+  <div class="hero-top">
+  <div class="sky" aria-hidden="true">
+    <div class="sun" data-sun></div>
+    <svg class="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path class="d1" d="M0 150H96V138H168V126H264V114H336V126H408V138H480V126H576V112H672V100H744V112H816V124H912V112H1008V100H1104V88H1176V100H1248V114H1344V126H1440V260H0Z"/>
+      <path class="d2" d="M0 196H120V184H216V172H312V184H384V196H504V184H600V172H720V160H816V172H888V184H984V196H1104V184H1200V172H1296V160H1368V172H1440V260H0Z"/>
+      <path class="d3" d="M0 232H144V222H264V212H384V222H480V232H648V222H768V212H864V222H984V232H1128V222H1248V212H1344V222H1440V260H0Z"/>
     </svg>
-    <div class="belt" data-belt>
-      <svg viewBox="0 0 120 80">
-        <path class="belt-line" pathLength="1" d="M14 66L106 14"/>
-        <path class="s s1" d="M14 54Q16.2 63.8 26 66Q16.2 68.2 14 78Q11.8 68.2 2 66Q11.8 63.8 14 54Z"/>
-        <path class="s s2" d="M60 23Q62.9 37.1 77 40Q62.9 42.9 60 57Q57.1 42.9 43 40Q57.1 37.1 60 23Z"/>
-        <path class="s s3" d="M106 2Q108.2 11.8 118 14Q108.2 16.2 106 26Q103.8 16.2 94 14Q103.8 11.8 106 2Z"/>
-      </svg>
-    </div>
   </div>
-
-  <div class="wrap hero-row">
+  <div class="wrap hero-in">
+    <h1 id="hero-title" class="display"><span class="w">Hold</span> <span class="w">the</span> <span class="w hl">line.</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="lede" data-reveal>Orin reads what your coding agent changed and flags every guardrail it quietly loosened. <span>The skipped test, the silenced type check, the CI step that is now allowed to fail.</span></p>
     <div class="hero-cta" data-reveal>
       <div class="cmd" data-magnet><code><span class="pc">$</span> npx github:keesjanlv/orin</code><button class="copy" type="button" data-copy="npx github:keesjanlv/orin">Copy</button></div>
-      <p class="cta-note">Offline. No account. No telemetry. Node.js 18+ and git.</p>
+      <a class="link" href="https://github.com/keesjanlv/orin">View on GitHub <span aria-hidden="true">→</span></a>
     </div>
+    <p class="cta-note" data-reveal>Offline. No account. No telemetry. Node.js 18+ and git.</p>
+  </div>
   </div>
 
   <div class="wrap">
     <div class="demo" id="demo" data-reveal>
+      <div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-t">~/acme-api</span></div>
       <div class="demo-tabs" role="tablist" aria-label="Pick a shortcut an agent might take">
         <button role="tab" aria-selected="true" data-s="skip">Skipped test</button>
         <button role="tab" aria-selected="false" data-s="strict">Strict mode off</button>
@@ -91,14 +94,14 @@
           <pre class="out" data-out aria-live="off"><!-- hero-out:start --><span class="ol"><span class="pr">~/acme-api</span> <span class="pc">$</span> orin</span><span class="ol"><span class="m"></span><span class="m b">orin</span><span class="m"></span> <span class="d">v0.2.0 · 1 changed file since HEAD</span></span><span class="ol"> </span><span class="ol"><span class="b">Tests</span></span><span class="ol">  <span class="r"><i class="g">✕</i></span> test skipped  <span class="d">src/auth.test.ts:9</span>  <span class="d"></span><span class="d c">test-skipped</span><span class="d"></span></span><span class="ol">      <span class="d">it.skip('rejects an expired session', () =&gt; {</span></span><span class="ol"> </span><span class="ol"><span class="r"><i class="g">✕</i></span> <span class="b">1 guardrail loosened</span></span><span class="ol"><span class="d">  Undo it, or add an orin-ok comment if it is on purpose.</span></span><span class="ol"><span class="d">  Why it matters: orin explain test-skipped</span></span><!-- hero-out:end --></pre>
         </div>
       </div>
-      <p class="demo-note">Real output from Orin <span data-version>0.2.0</span>, run on a small demo project. <span class="only-js">Pick a shortcut, then click a finding to see its line.</span></p>
     </div>
+    <p class="demo-note">Real output from Orin <span data-version>0.2.0</span>, run on a small demo project. <span class="only-js">Pick a shortcut, then click a finding to see its line.</span></p>
   </div>
 </section>
 
 <section class="sec" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="rule" data-draw><span class="rule-l">01 · Why it exists</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
+    <div class="rule" data-draw><span class="rule-l">01 / why it exists</span><i class="rule-x"></i><span class="rule-c"></span></div>
     <div class="why">
       <h2 id="why-title" class="h2" data-reveal>Green is not the same as done.</h2>
       <div class="why-text" data-reveal>
@@ -107,9 +110,9 @@
       </div>
     </div>
     <ol class="beliefs">
-      <li data-reveal><span class="b-n">I</span><h3>A guardrail moves only when a person decides it should.</h3><p>Agents may write the code. Changing the standard it is held to is a human call.</p></li>
-      <li data-reveal><span class="b-n">II</span><h3>The check itself must be boring.</h3><p>No AI in the loop, no network, no account. The same diff gives the same answer, every time.</p></li>
-      <li data-reveal><span class="b-n">III</span><h3>Exceptions are fine when they are visible.</h3><p>Mark a line with <code>orin-ok</code> and a reason. Orin counts every line that was waved through.</p></li>
+      <li data-reveal><span class="b-n">01</span><h3>A guardrail moves only when a person decides it should.</h3><p>Agents may write the code. Changing the standard it is held to is a human call.</p></li>
+      <li data-reveal><span class="b-n">02</span><h3>The check itself must be boring.</h3><p>No AI in the loop, no network, no account. The same diff gives the same answer, every time.</p></li>
+      <li data-reveal><span class="b-n">03</span><h3>Exceptions are fine when they are visible.</h3><p>Mark a line with <code>orin-ok</code> and a reason. Orin counts every line that was waved through.</p></li>
     </ol>
     <ol class="sources">
       <li id="src-1"><a href="https://arxiv.org/html/2511.21654v1">EvilGenie: A Reward Hacking Benchmark</a>, arXiv, 2025.</li>
@@ -121,39 +124,39 @@
 
 <section class="sec" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <div class="rule" data-draw><span class="rule-l">02 · How it works</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
-    <h2 id="how-title" class="h2" data-reveal>Three steps. Each one a star.</h2>
+    <div class="rule" data-draw><span class="rule-l">02 / how it works</span><i class="rule-x"></i><span class="rule-c"></span></div>
+    <h2 id="how-title" class="h2" data-reveal>Three steps up.</h2>
+    <p class="intro" data-reveal>Each step is plain and checkable. Nothing is guessed.</p>
     <div class="steps">
-      <svg class="steps-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 34 L1000 6"/></svg>
+      <svg class="stair" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 112H200V112H400V64H800V16H1200"/></svg>
       <article class="step" data-reveal>
-        <span class="st-star" aria-hidden="true"></span>
-        <p class="st-k">Mintaka</p>
+        <span class="st-block" aria-hidden="true"></span>
+        <p class="st-k">01 / read</p>
         <h3>Read the diff</h3>
         <p>Orin asks git what changed since your last commit, or since your branch left main. Staged, unstaged and brand new files. Or pipe in any diff.</p>
         <pre class="mini"><span class="pc">$</span> orin --base main</pre>
       </article>
       <article class="step" data-reveal>
-        <span class="st-star big" aria-hidden="true"></span>
-        <p class="st-k">Alnilam</p>
+        <span class="st-block" aria-hidden="true"></span>
+        <p class="st-k">02 / recognise</p>
         <h3>Recognise the loosening</h3>
         <p>21 rules look for the specific ways a guardrail gets weaker, in code, configs, workflows, lockfiles and agent settings. Lines that only moved are ignored.</p>
         <pre class="mini"><span class="pc">$</span> orin rules</pre>
       </article>
       <article class="step" data-reveal>
-        <span class="st-star" aria-hidden="true"></span>
-        <p class="st-k">Alnitak</p>
+        <span class="st-block" aria-hidden="true"></span>
+        <p class="st-k">03 / point</p>
         <h3>Point at the line</h3>
         <p>Every finding names the file, the line and the rule. Exit code 1 stops a hook or a pipeline. <code>orin explain</code> says why it matters.</p>
         <pre class="mini"><span class="pc">$</span> orin explain ci-loosened</pre>
       </article>
     </div>
-    <p class="aside" data-reveal>Mintaka, Alnilam and Alnitak are the three stars of Orion's belt. Three points in a straight line, which is what the logo is.</p>
   </div>
 </section>
 
 <section class="sec" id="examples" aria-labelledby="ex-title">
   <div class="wrap">
-    <div class="rule" data-draw><span class="rule-l">03 · Examples</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
+    <div class="rule" data-draw><span class="rule-l">03 / examples</span><i class="rule-x"></i><span class="rule-c"></span></div>
     <h2 id="ex-title" class="h2" data-reveal>Five ways the fence gets lower.</h2>
     <p class="intro" data-reveal>One real example per group, with the exact output. Each group has more rules than the example shows.</p>
     <div class="examples"><!-- examples:start -->
@@ -238,7 +241,7 @@
 
 <section class="sec" id="use" aria-labelledby="use-title">
   <div class="wrap">
-    <div class="rule" data-draw><span class="rule-l">04 · Use it</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
+    <div class="rule" data-draw><span class="rule-l">04 / use it</span><i class="rule-x"></i><span class="rule-c"></span></div>
     <h2 id="use-title" class="h2" data-reveal>Put it where the agent works.</h2>
     <div class="use" data-reveal>
       <div class="use-tabs" role="tablist" aria-label="Ways to run Orin">
@@ -309,12 +312,12 @@ const user = parse(raw);
 
 <section class="sec" id="roadmap" aria-labelledby="rm-title">
   <div class="wrap">
-    <div class="rule" data-draw><span class="rule-l">05 · Roadmap</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
+    <div class="rule" data-draw><span class="rule-l">05 / roadmap</span><i class="rule-x"></i><span class="rule-c"></span></div>
     <h2 id="rm-title" class="h2" data-reveal>Where it is heading.</h2>
     <p class="intro" data-reveal>Planned, not promised. No dates. Ideas and false positives are welcome as <a href="https://github.com/keesjanlv/orin/issues">issues</a>.</p>
     <div class="road">
       <div class="col" data-reveal>
-        <p class="col-k"><span class="dot on"></span>Shipped</p>
+        <p class="col-k"><span class="sq on"></span>Shipped</p>
         <ul>
           <li><b>v0.1</b> 21 rules across tests, type and lint checks, CI and hooks, secrets and dependencies</li>
           <li><b>v0.1</b> Claude Code Stop hook and GitHub annotations</li>
@@ -323,7 +326,7 @@ const user = parse(raw);
         </ul>
       </div>
       <div class="col" data-reveal>
-        <p class="col-k"><span class="dot"></span>Next</p>
+        <p class="col-k"><span class="sq half"></span>Next</p>
         <ul>
           <li>A baseline file to record accepted exceptions in one place</li>
           <li>Yarn and bun lockfiles</li>
@@ -332,7 +335,7 @@ const user = parse(raw);
         </ul>
       </div>
       <div class="col" data-reveal>
-        <p class="col-k"><span class="dot dim"></span>Later</p>
+        <p class="col-k"><span class="sq"></span>Later</p>
         <ul>
           <li><b>Orin for teams.</b> A summary on every pull request, one policy across all repositories, and a history of every line that was waved through.</li>
           <li>The command line tool stays free, open source and complete.</li>
@@ -343,8 +346,8 @@ const user = parse(raw);
 </section>
 
 <section class="sec" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq-wrap">
-    <div class="rule" data-draw><span class="rule-l">06 · Questions</span><i class="rule-x"></i><span class="rule-s"><b></b><b></b><b></b></span></div>
+  <div class="wrap">
+    <div class="rule" data-draw><span class="rule-l">06 / questions</span><i class="rule-x"></i><span class="rule-c"></span></div>
     <h2 id="faq-title" class="h2" data-reveal>Questions.</h2>
     <div class="faq" data-reveal>
       <details><summary>Does Orin use AI?</summary><p>No. It applies fixed rules to your diff. The same change always gives the same answer, and it runs in a fraction of a second.</p></details>
@@ -352,18 +355,25 @@ const user = parse(raw);
       <details><summary>Will it flag changes I made on purpose?</summary><p>Sometimes, yes. Loosening a check can be the right call. Add an <code>orin-ok</code> comment with the reason on that line, or skip a rule with <code>--ignore</code>. Orin keeps a count of waved-through lines so they stay visible.</p></details>
       <details><summary>Which languages and tools does it understand?</summary><p>Test conventions for JavaScript and TypeScript, Python, Go, Rust, Java and Kotlin, C#, Ruby, PHP and Swift. Config for tsconfig, ESLint, Biome, oxlint, ruff, mypy, pyright, coverage tools, GitHub Actions, GitLab CI and more, plus npm and pnpm lockfiles and Claude Code, Cursor and Codex settings. Run <code>orin rules</code> for the full list.</p></details>
       <details><summary>Is it a secret scanner?</summary><p>No. It notices when a secret file is added or a secret stops being ignored, but it does not search file contents for keys. Use a dedicated tool such as gitleaks for that.</p></details>
-      <details><summary>Why is it called Orin?</summary><p>After Orion, one of the easiest constellations to find in the night sky. Its belt is three stars in a straight line. A line that should not move is a good picture of what Orin protects.</p></details>
+      <details><summary>Where does the name come from?</summary><p>Orin, the sunset and the desert come from an earlier Orin project by the same studio. A horizon is a good picture of what this tool protects: a line that should not move.</p></details>
     </div>
   </div>
 </section>
 
 <section class="end" aria-labelledby="end-title">
-  <div class="dusk dusk-end" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2 id="end-title" class="display end-title" data-reveal>Hold the <em>line.</em></h2>
+  <div class="sky sky-end" aria-hidden="true">
+    <div class="sun sun-end"></div>
+    <svg class="dunes" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <path class="d1" d="M0 150H96V138H168V126H264V114H336V126H408V138H480V126H576V112H672V100H744V112H816V124H912V112H1008V100H1104V88H1176V100H1248V114H1344V126H1440V260H0Z"/>
+      <path class="d2" d="M0 196H120V184H216V172H312V184H384V196H504V184H600V172H720V160H816V172H888V184H984V196H1104V184H1200V172H1296V160H1368V172H1440V260H0Z"/>
+      <path class="d3 d3-end" d="M0 232H144V222H264V212H384V222H480V232H648V222H768V212H864V222H984V232H1128V222H1248V212H1344V222H1440V260H0Z"/>
+    </svg>
+  </div>
+  <div class="wrap end-in">
+    <h2 id="end-title" class="display end-title" data-reveal>Hold the <span class="hl">line.</span></h2>
     <div class="end-row" data-reveal>
       <div class="cmd" data-magnet><code><span class="pc">$</span> npx github:keesjanlv/orin</code><button class="copy" type="button" data-copy="npx github:keesjanlv/orin">Copy</button></div>
-      <a class="link" href="https://github.com/keesjanlv/orin">Read the docs on GitHub <span aria-hidden="true">→</span></a>
+      <a class="link" href="https://github.com/keesjanlv/orin#readme">Read the docs <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -371,7 +381,7 @@ const user = parse(raw);
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="brand" href="/" aria-label="Orin, home"><svg class="wm" viewBox="0 -750 1430 770" aria-hidden="true"><path fill="currentColor" d="M203 9Q152 9 111.5 -25.5Q71 -60 47.0 -120.0Q23 -180 23 -254Q23 -328 47.0 -387.0Q71 -446 112.0 -481.0Q153 -516 203 -516Q254 -516 294.5 -481.0Q335 -446 359.0 -387.0Q383 -328 383 -254Q383 -180 359.5 -120.0Q336 -60 295.0 -25.5Q254 9 203 9ZM203 -16Q307 -16 307 -254Q307 -491 203 -491Q99 -491 99 -254Q99 -16 203 -16Z M562 -446Q603 -516 661 -516Q694 -516 710.0 -496.5Q726 -477 726 -453Q726 -434 716.5 -422.0Q707 -410 687 -410Q671 -410 663.5 -417.5Q656 -425 651.5 -435.0Q647 -445 641.0 -452.5Q635 -460 621 -460Q603 -460 587.0 -438.5Q571 -417 560.5 -381.0Q550 -345 550 -299V-67Q550 -46 556.5 -37.0Q563 -28 584 -26L611 -23Q622 -21 622 -12Q622 0 607 0H438Q423 0 423 -11Q423 -20 436 -23L448 -25Q469 -29 475.5 -37.5Q482 -46 482 -67V-403Q482 -421 476.5 -427.5Q471 -434 457 -436L436 -439Q423 -440 423 -450Q423 -458 439 -461Q470 -466 486.5 -477.0Q503 -488 521 -504Q530 -513 536 -513Q545 -513 545 -501V-447Q545 -440 551.0 -438.5Q557 -437 562 -446Z M756 0Q741 0 741 -11Q741 -20 754 -23L766 -25Q791 -29 798.0 -37.5Q805 -46 805 -67V-403Q805 -421 799.5 -427.5Q794 -434 780 -436L759 -439Q746 -440 746 -450Q746 -458 762 -461Q793 -466 812.0 -477.0Q831 -488 849 -504Q858 -513 864 -513Q873 -513 873 -501V-67Q873 -46 879.0 -37.0Q885 -28 902 -26L927 -23Q938 -21 938 -12Q938 0 923 0Z M979 0Q964 0 964 -11Q964 -20 977 -23L989 -25Q1010 -29 1016.5 -37.5Q1023 -46 1023 -67V-403Q1023 -421 1017.5 -427.5Q1012 -434 998 -436L977 -439Q964 -440 964 -450Q964 -458 980 -461Q1011 -466 1027.5 -477.0Q1044 -488 1062 -504Q1071 -513 1077 -513Q1086 -513 1086 -501V-456Q1086 -447 1092.5 -444.5Q1099 -442 1107 -450Q1147 -488 1177.5 -502.0Q1208 -516 1242 -516Q1287 -516 1314.0 -484.5Q1341 -453 1341 -392V-67Q1341 -46 1347.5 -37.5Q1354 -29 1375 -26L1397 -23Q1408 -21 1408 -11Q1408 0 1396 0H1228Q1214 0 1214 -11Q1214 -21 1225 -23L1239 -25Q1260 -28 1266.5 -37.0Q1273 -46 1273 -67V-381Q1273 -430 1255.0 -450.0Q1237 -470 1204 -470Q1172 -470 1146.5 -451.5Q1121 -433 1106.0 -402.5Q1091 -372 1091 -335V-67Q1091 -46 1097.5 -37.0Q1104 -28 1125 -26L1152 -23Q1163 -21 1163 -12Q1163 0 1148 0Z"/><path class="wm-star" d="M839.5 -732Q852.3 -664.8 919.5 -652Q852.3 -639.2 839.5 -572Q826.7 -639.2 759.5 -652Q826.7 -664.8 839.5 -732Z"/></svg></a>
+    <a class="brand" href="/" aria-label="Orin, home"><img class="logo" src="/brand/orin-logo.svg" alt="" width="183" height="50"></a>
     <p>Made by <a href="https://arcturianstudios.com">Arcturian Studios</a></p>
     <nav aria-label="Footer">
       <a href="https://github.com/keesjanlv/orin">GitHub</a>

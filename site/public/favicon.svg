@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="11" fill="#14111d"/><g transform="translate(0 2)"><path d="M11 33L37 11" stroke="#ffb089" stroke-opacity=".45" stroke-width="1.6"/><path fill="#c9b8ff" d="M11 25Q12.36 31.64 19 33Q12.36 34.36 11 41Q9.64 34.36 3 33Q9.64 31.64 11 25Z"/><path fill="#ffe3d2" d="M24 10.5Q25.955 20.045 35.5 22Q25.955 23.955 24 33.5Q22.045 23.955 12.5 22Q22.045 20.045 24 10.5Z"/><path fill="#ffb089" d="M37 3Q38.36 9.64 45 11Q38.36 12.36 37 19Q35.64 12.36 29 11Q35.64 9.64 37 3Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="oc"><circle cx="256" cy="256" r="250"/></clipPath>
+    <linearGradient id="osky" x1="0" y1=".2" x2="1" y2="0"><stop offset="0" stop-color="#B57E16"/><stop offset=".5" stop-color="#E2A324"/><stop offset="1" stop-color="#F8BE36"/></linearGradient>
+    <linearGradient id="osand" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#F1E8D8"/><stop offset="1" stop-color="#CFBFA4"/></linearGradient>
+    <linearGradient id="odune" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#D8A02A"/><stop offset="1" stop-color="#A9761A"/></linearGradient>
+  </defs>
+  <g clip-path="url(#oc)">
+    <rect width="512" height="512" fill="url(#osky)"/>
+    <path fill="url(#osand)" d="M-10 312C110 262 300 210 522 166V522H-10Z"/>
+    <path fill="#FDF6EA" d="M332 206C228 226 108 262 110 294C112 330 292 350 336 396C372 434 354 486 334 522H452C462 452 458 386 422 346C384 302 238 290 226 266C246 238 330 216 410 194Z"/>
+    <path fill="url(#odune)" d="M226 266C300 230 420 196 522 176V522H452C462 452 458 386 422 346C384 302 238 290 226 266Z"/>
+  </g>
+</svg>
