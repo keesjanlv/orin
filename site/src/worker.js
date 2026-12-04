@@ -11,8 +11,9 @@ const SECURITY = {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'www.getorin.dev') {
-      url.hostname = 'getorin.dev';
+    if (url.hostname === 'www.getorin.dev' || url.protocol === 'http:') {
+      url.hostname = url.hostname.replace(/^www\./, '');
+      url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
     const res = await env.ASSETS.fetch(request);
